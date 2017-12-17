@@ -1,0 +1,111 @@
+Bem vindo ao Arch Linux para iniciantes. Espero que esse tutorial possa ajudar novatos (como eu!).
+
+**Nota:** Esse tutorial é uma tradução do [Arch Linux for dummies](https://github.com/jieverson/dotfiles/wiki/arch-linux-for-dummies), levemente modificado para o sistema funcionar em meu ambiente de trabalho.
+
+# Arch
+A instalação com todos os pacotes ```base``` deve consumir apenas 800MB de espaço em disco. A última versão do Arch Linux pode ser encontrada em [archlinux.org/download/](https://www.archlinux.org/download/)(Recomenda-se baixar por torrent). A imagem pode ser gravada em um CD, montada como um arquivo ISO ou diretamente escrita a um drive USB utilizando a ferramenta ```dd```([Universal USB Installer](https://www.pendrivelinux.com/universal-usb-installer-easy-as-1-2-3/) no Windows). Caso o Arch seja instalado em uma máquina virtual (como o [Virtual Box](https://www.virtualbox.org/)), apenas crie seu disco, e a inicie com a imagem ```ISO```. A ISO têm suporte para sistemas 32bit e 64bit.
+
+Depois de dar boot na mídia de instalação, você será automaticamente logado como usuário _root_ e apresentado com um prompt ```zsh```. Para modificar ou criar arquivos de configuração durante esse tutorial, recomenda-se o uso do ```nano```. Sinta-se a vontade para utilizar o ```vim``` caso tenha experiência com ele.
+
+## Modo UEFI
+
+Esse tutorial considera que você têm uma placa mãe com [UEFI](https://wiki.archlinux.org/index.php/Unified_Extensible_Firmware_Interface) ativo. Para verificar que você fez boot pelo modo UEFI, verifique se a pasta a seguir está populada:
+
+```
+# ls /sys/firmware/efi/efivars
+``` 
+
+**Nota:** _Se o Arch foi instalado em uma Máquina Virtual, lembre de mudar as configurações dela para dar suporte ao UEFI_
+
+## Preparação
+
+Mude o teclado padrão permanentemente abrindo o arquivo:
+
+```
+# nano /etc/vconsole.conf
+```
+
+E adicionando ```br-abnt2``` no local logo após o ```KEYMAP=```.
+
+Rode também o seguinte comando, para forçar a utilização do abnt2 durante todo o processo:
+
+```
+# loadkeys br-abnt2
+```
+
+**Nota:** Mude o modelo do teclado para o padrão do seu atual, seja ele ```br-abnt``` ou ```us-international```
+
+Tenha certeza de estar conectado com a internet:
+
+```
+# ping google.com
+```
+
+Se nenhuma conexão com a internet estiver disponível, veja as configurações do [Network Manager](https://wiki.archlinux.org/index.php/Network_configuration). Você pode também utilizar o:
+
+```
+# wifi-menu
+```
+
+Para se conectar a uma rede WiFi.
+
+Tenha certeza que o relógio do sistema esteja ajustado:
+
+```
+# timedatectl set-np true
+# timedatectl status
+```
+## Particionando
+
+Identifique os discos onde o novo sistema será instalado:
+
+```
+# lsblk
+```
+
+**Nota:** _Nessa seção, a notação "sd**xy**" será utilizada, onde **x** representa um disco e **y** representa uma partição (ex. sd**a1**, sd**a2**, sd**b1**, etc...)_
+
+Vamos começar particionando nosso disco (ex. sda,sdb, etc...):
+
+```
+# parted /dev/sdx
+```
+
+Se você rodar um ```print```, verá que a o rótulo da partição não foi definido. Vamos mudar o rótulo dela para gpt:
+
+```
+(parted) mklabel gpt
+```
+
+Se você rodar ```print``` novamente, verá que agora temos uma partição vazia. Nesse tutorial, vamos criar um modelo básico gpt com 3 partições (a primeira para o boot, a segunda para o swap e a terceira para nossos dados). A partição de boot pode ter um tamanho entre 260Mb e 512Mb. A partição swap precisa ter pelo menos o tamanho da sua memória RAM (é recomendado ter 2x o tamanho da RAM). O restante do espaço disponível será alocado para nossos dados. Vamos formatar:
+
+```
+(parted) mkpart ESP fat32 1MiB 513MiB
+(parted) set 1 boot on
+(parted) mkpart primary linux-swap 513M 8G
+(parted) mkpart primary ext4 8G 100%
+```
+
+**Nota:** _No exemplo dado, é utilizado 8Gb como quantidade de swap, modifique conforme necessário._
+
+Você pode rodar ```print``` novamente para verificar que sua partição está ok. Saia do _parted_ com:
+
+```
+(parted) quit
+```
+
+## Formatando
+
+Você precisa formatar cada uma das suas partições, exceto o swap. Todas as partições do disco podem ser listadas com o seguinte comando:
+
+```
+# lsblk /dev/sdx
+```
+
+Formate a partição boot para fat32:
+
+```
+# mkfs.fat -F32 /dev/sdx1
+```
+
+Prepare a partição do swap:
