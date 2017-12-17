@@ -180,3 +180,51 @@ Mude o local do sistema:
 # echo LC_NUMERIC=pt_BR.UTF-8 >> /etc/locale.conf
 ```
 
+Selecione um fuso horário:
+
+```
+# tzselect
+```
+
+Vá para ```/usr/share/zoneinfo/``` e encontre seu **Local**:
+
+```
+# cd /usr/share/zoneinfo
+# ls
+```
+
+Vá para a pasta do seu local, e encontre seu fuso horário:
+
+```
+# cd MEU_LOCAL
+# ls
+```
+
+Crie um link simbólico ```/etc/localtime``` para seu **Local** e **fuso horário**:
+
+```
+# ln -s /usr/share/zoneinfo/MEU_LOCAL/MEU_FUSO_HORARIO /etc/localtime
+```
+
+É recomendado que você mude o padrão para UTC:
+
+```
+# hwclock --systohc --utc
+```
+
+## Obtendo meu sistema
+
+A partir daqui você já têm uma instalação limpa do Arch, os próximos passos irão o guiar para obter meu ambiente de trabalho e todas suas configurações:
+
+Obtenha o script para instalação rápida e em seguida o execute:
+
+```
+# curl -LO https://raw.githubusercontent.com/Timoteohss/SATPX/master/satpx.sh
+# bash satpx.sh
+```
+
+Agora basta seguir as instruções na tela, e ao final da instalação, use a seguinte combinação de teclas para abrir meu arquivo de ajuda:
+
+```
+Super + F1
+```
