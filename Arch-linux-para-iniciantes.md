@@ -109,3 +109,74 @@ Formate a partição boot para fat32:
 ```
 
 Prepare a partição do swap:
+
+
+```
+# mkswap /dev/sdx2
+# swapon /dev/sdx2
+```
+
+Depois, formate sua partição de dados:
+
+```
+#mkfs.ext4 /dev/sdx3
+```
+
+Caso queira, verifique suas partições com ```lsblk``` novamente.
+
+## Montando partições
+
+Monte a partição _root_ para a pasta _/mnt_ no sistema:
+
+
+```
+# mount /dev/sdx3 /mnt
+```
+
+Agora, monte a partição de boot:
+
+```
+# mkdir /mnt/boot
+# mount /dev/sdx1 /mnt/boot
+```
+
+## Instalação
+
+Execute o ```pacstrap``` para instalar os pacotes base:
+
+```
+# pacstrap /mnt
+```
+
+Gere o arquivo fstab, para definir como suas partições devem ser montadas no sistema de arquivos:
+
+```
+# genfstab -U /mnt >> /mnt/etc/fstab
+```
+
+O próximo passo da instalação precisa ser executado dentro do novo sistema, para mudar para ele, execute:
+
+```
+# arch-chroot /mnt /bin/bash
+```
+
+Edite o seguinte arquivo com o ```nano```:
+
+```
+# nano /etc/locale.gen
+```
+
+Retire o comentário ```pt_BR.UTF-8 UTF-8```, salve e saia do arquivo, e gere um novo arquivo de localização:
+
+```
+# locale-gen
+```
+
+Mude o local do sistema:
+
+```
+# echo LANG=pt_BR.UTF-8 >> /etc/locale.conf
+# echo LC_CTYPE=pt_BR.UTF-8 >> /etc/locale.conf
+# echo LC_NUMERIC=pt_BR.UTF-8 >> /etc/locale.conf
+```
+
