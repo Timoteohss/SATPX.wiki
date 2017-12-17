@@ -145,7 +145,7 @@ Agora, monte a partição de boot:
 Execute o ```pacstrap``` para instalar os pacotes base:
 
 ```
-# pacstrap /mnt
+# pacstrap /mnt base base-devel
 ```
 
 Gere o arquivo fstab, para definir como suas partições devem ser montadas no sistema de arquivos:
