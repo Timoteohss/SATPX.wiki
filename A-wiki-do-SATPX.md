@@ -1,0 +1,1 @@
+[Instruções de instalação](https://github.com/Timoteohss/SATPX/wiki/Arch-linux-para-iniciantes)
