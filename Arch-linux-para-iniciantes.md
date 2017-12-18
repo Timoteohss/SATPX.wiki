@@ -166,24 +166,16 @@ Edite o seguinte arquivo com o ```nano```:
 # nano /etc/locale.gen
 ```
 
-Retire o comentário ```pt_BR.UTF-8 UTF-8```, salve e saia do arquivo, e gere um novo arquivo de localização:
+Retire o comentário da frente de ```pt_BR.UTF-8 UTF-8``` e ```pt_BR ISO-8859-1```, salve e saia do arquivo, e gere um novo arquivo de localização:
 
 ```
 # locale-gen
 ```
 
-Mude o local do sistema:
+Mude o idioma do sistema:
 
 ```
 # echo LANG=pt_BR.UTF-8 >> /etc/locale.conf
-# echo LC_CTYPE=pt_BR.UTF-8 >> /etc/locale.conf
-# echo LC_NUMERIC=pt_BR.UTF-8 >> /etc/locale.conf
-```
-
-Selecione um fuso horário:
-
-```
-# tzselect
 ```
 
 Vá para ```/usr/share/zoneinfo/``` e encontre seu **Local**:
