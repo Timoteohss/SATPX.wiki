@@ -35,6 +35,8 @@ Rode também o seguinte comando, para forçar a utilização do abnt2 durante to
 
 **Nota:** Mude o modelo do teclado para o padrão do seu atual, seja ele ```br-abnt``` ou ```us-international```
 
+Agora seu teclado deve estar no modelo ABNT2.
+
 Tenha certeza de estar conectado com a internet:
 
 ```
@@ -188,7 +190,7 @@ Mude o idioma do sistema:
 # echo LC_TELEPHONE="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
 # echo LC_MEASUREMENT="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
 # echo LC_IDENTIFICATION="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
-# echo LC_ALL=pt_BR.UTF-8 >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_ALL=pt_BR.UTF-8 >> /etc/locale.conf
 ```
 
 Vá para ```/usr/share/zoneinfo/``` e encontre seu **Local**:
