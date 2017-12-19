@@ -175,7 +175,20 @@ Retire o comentário da frente de ```pt_BR.UTF-8 UTF-8``` e ```pt_BR ISO-8859-1`
 Mude o idioma do sistema:
 
 ```
-# echo LANG=pt_BR.UTF-8 >> /etc/locale.conf
+# echo LANG=pt_BR.UTF-8 >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_CTYPE="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_NUMERIC="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_TIME="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_COLLATE="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_MONETARY="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_MESSAGES="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_PAPER="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_NAME="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_ADDRESS="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_TELEPHONE="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_MEASUREMENT="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_IDENTIFICATION="pt_BR.UTF-8" >> /etc/locale.confLANG=pt_BR.UTF-8
+# echo LC_ALL=pt_BR.UTF-8 >> /etc/locale.confLANG=pt_BR.UTF-8
 ```
 
 Vá para ```/usr/share/zoneinfo/``` e encontre seu **Local**:
